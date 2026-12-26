@@ -3,4 +3,4 @@ services:
     name: tls-tunnel
     runtime: docker
     plan: free
-    healthCheckPath: /ws
+    healthCheckPath: /health

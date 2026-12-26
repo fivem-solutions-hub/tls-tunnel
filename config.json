@@ -1,0 +1,25 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {
+      "tag": "vless-ws",
+      "listen": "0.0.0.0",
+      "port": __PORT__,
+      "protocol": "vless",
+      "settings": {
+        "users": [
+          { "id": "0129b773-13ff-440b-b04a-4850efb5e8f8", "flow": "" }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "method": "websocket",
+        "security": "none",
+        "wsSettings": { "path": "/ws" }
+      }
+    }
+  ],
+  "outbounds": [
+    { "protocol": "freedom" }
+  ]
+}

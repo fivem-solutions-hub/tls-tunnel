@@ -2,8 +2,8 @@
   "log": { "loglevel": "warning" },
   "inbounds": [
     {
-      "tag": "vless-ws",
-      "listen": "0.0.0.0",
+      "tag": "vless-ws-plain",
+      "listen": "127.0.0.1",
       "port": __PORT__,
       "protocol": "vless",
       "settings": {
@@ -15,6 +15,32 @@
       "streamSettings": {
         "method": "websocket",
         "security": "none",
+        "wsSettings": { "path": "/ws" }
+      }
+    },
+    {
+      "tag": "vless-ws-tls",
+      "listen": "127.0.0.1",
+      "port": 8444,
+      "protocol": "vless",
+      "settings": {
+        "users": [
+          { "id": "0129b773-13ff-440b-b04a-4850efb5e8f8", "flow": "" }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "method": "websocket",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "moa.gov.eg",
+          "certificates": [
+            {
+              "certificateFile": "/etc/xray/fullchain.pem",
+              "keyFile": "/etc/xray/privkey.pem"
+            }
+          ]
+        },
         "wsSettings": { "path": "/ws" }
       }
     }
